@@ -2,7 +2,11 @@ export const LOCALES = ['en', 'ka'] as const;
 
 export type Locale = (typeof LOCALES)[number];
 
-export const DEFAULT_LOCALE: Locale = 'en';
+// Georgian first: crawlers and visitors without a language preference get the local site.
+export const DEFAULT_LOCALE: Locale = 'ka';
+
+// Browsers that ask for a language we don't have (German, French...) read English.
+export const FOREIGN_FALLBACK_LOCALE: Locale = 'en';
 
 export const LOCALE_COOKIE = 'locale';
 

@@ -1,6 +1,6 @@
 import { EN_DICTIONARY } from '@/shared/const/dictionary-en.const';
 import { KA_DICTIONARY } from '@/shared/const/dictionary-ka.const';
-import { DEFAULT_LOCALE, INTL_LOCALES, LOCALES, type Locale } from '@/shared/const/i18n.const';
+import { DEFAULT_LOCALE, FOREIGN_FALLBACK_LOCALE, INTL_LOCALES, LOCALES, type Locale } from '@/shared/const/i18n.const';
 import { type Dictionary, type PluralForms, type TemplateValues } from '@/shared/types/i18n';
 
 const DICTIONARIES: Record<Locale, Dictionary> = {
@@ -19,7 +19,8 @@ class I18n {
       ?.split(',')
       .map((part) => part.split(';')[0]?.trim().slice(0, 2).toLowerCase())
       .find((code) => this.isLocale(code));
-    return this.isLocale(preferred) ? preferred : DEFAULT_LOCALE;
+    if (this.isLocale(preferred)) return preferred;
+    return acceptLanguage?.trim() ? FOREIGN_FALLBACK_LOCALE : DEFAULT_LOCALE;
   }
 
   dictionary(locale: Locale): Dictionary {

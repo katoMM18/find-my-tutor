@@ -14,10 +14,15 @@ const collectKeys = (value: unknown, prefix = ''): string[] => {
 };
 
 describe('i18n', () => {
-  it('prefers the cookie, then Accept-Language, then English', () => {
+  it('prefers the cookie, then Accept-Language, then English for other languages', () => {
     expect(i18n.resolveLocale('ka', 'en-US')).toBe('ka');
     expect(i18n.resolveLocale(undefined, 'ka-GE,ka;q=0.9,en;q=0.8')).toBe('ka');
     expect(i18n.resolveLocale('fr', 'de-DE')).toBe('en');
+  });
+
+  it('serves Georgian when no language is asked for, as crawlers do', () => {
+    expect(i18n.resolveLocale(undefined, null)).toBe('ka');
+    expect(i18n.resolveLocale(undefined, '')).toBe('ka');
   });
 
   it('fills placeholders and leaves unknown ones intact', () => {

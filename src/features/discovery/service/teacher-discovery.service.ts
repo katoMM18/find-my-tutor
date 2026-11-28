@@ -47,6 +47,11 @@ export async function getTeacherService(
   return { data: toPublicTeacher(teacher), status: 200 };
 }
 
+export async function sitemapTeachersService(): Promise<ServiceResult<{ id: string; updatedAt?: Date }[]>> {
+  const rows = await teacherDiscoveryRepository.findSitemapRows();
+  return { data: rows.map((row) => ({ id: row._id.toString(), updatedAt: row.updatedAt })), status: 200 };
+}
+
 const median = (values: number[]) => {
   const sorted = [...values].sort((a, b) => a - b);
   const middle = Math.floor(sorted.length / 2);

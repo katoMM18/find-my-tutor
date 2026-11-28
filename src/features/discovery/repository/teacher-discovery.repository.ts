@@ -68,6 +68,12 @@ export const teacherDiscoveryRepository = {
     };
   },
 
+  // Every tutor profile id and last edit, for the sitemap.
+  async findSitemapRows(): Promise<{ _id: mongoose.Types.ObjectId; updatedAt?: Date }[]> {
+    await mongo.connect();
+    return TeacherProfileModel.find({}, { _id: 1, updatedAt: 1 }).lean() as Promise<{ _id: mongoose.Types.ObjectId; updatedAt?: Date }[]>;
+  },
+
   // How many tutors list each subject, for the home page subject directory.
   async countBySubject(): Promise<{ subject: string; count: number }[]> {
     await mongo.connect();

@@ -2,6 +2,7 @@ import { Bricolage_Grotesque, Geist_Mono, Noto_Sans_Georgian } from 'next/font/g
 import { type ReactNode } from 'react';
 
 import { APP_NAME, APP_THEME_COLOR, APP_THEME_COLOR_DARK } from '@/shared/const/app.const';
+import { GOOGLE_SITE_VERIFICATION, SEO_KEYWORDS_EN, SEO_KEYWORDS_KA, SITE_URL } from '@/shared/const/seo.const';
 import { I18nProvider } from '@/shared/providers/i18n-provider';
 import { ThemeProvider } from '@/shared/providers/theme-provider';
 import { getServerI18n } from '@/shared/utils/server-i18n';
@@ -28,10 +29,20 @@ const geistMono = Geist_Mono({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getServerI18n();
+  const { t, locale } = await getServerI18n();
   return {
-    title: APP_NAME,
-    description: t.meta.description,
+    metadataBase: new URL(SITE_URL),
+    title: t.meta.siteTitle,
+    description: t.meta.siteDescription,
+    keywords: locale === 'ka' ? [...SEO_KEYWORDS_KA, ...SEO_KEYWORDS_EN] : [...SEO_KEYWORDS_EN, ...SEO_KEYWORDS_KA],
+    verification: { google: GOOGLE_SITE_VERIFICATION },
+    openGraph: {
+      siteName: APP_NAME,
+      title: t.meta.siteTitle,
+      description: t.meta.siteDescription,
+      type: 'website',
+      locale: locale === 'ka' ? 'ka_GE' : 'en_US',
+    },
     appleWebApp: { capable: true, title: APP_NAME, statusBarStyle: 'default' },
   };
 }
