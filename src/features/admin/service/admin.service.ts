@@ -125,8 +125,7 @@ export async function getAdminOverviewService(): Promise<ServiceResult<AdminOver
     const plain = serializeAdminDocument(user);
     return {
       _id: plain._id,
-      name: typeof plain.name === 'string' ? plain.name : '',
-      email: typeof plain.email === 'string' ? plain.email : '',
+      name: String(plain.name ?? ''), email: String(plain.email ?? ''),
       roles: rolesFromValues(plain.roles, plain.role),
       createdAt: typeof plain.createdAt === 'string' ? plain.createdAt : null,
     };

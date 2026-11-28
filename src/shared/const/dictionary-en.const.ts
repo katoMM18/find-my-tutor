@@ -528,7 +528,7 @@ export const EN_DICTIONARY = {
     noBio: 'This student has not described their goal yet.',
   },
   vip: {
-    title: 'Visibility',
+    title: 'VIP plans',
     leadTeacher: 'Pay to be seen first. Your rating stays exactly what students gave you.',
     leadStudent: 'Pay to be seen first by tutors browsing students.',
     currentLabel: 'Your plan',
