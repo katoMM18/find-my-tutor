@@ -100,7 +100,7 @@ export const KA_DICTIONARY: Dictionary = {
   home: {
     titleStart: 'სწავლა იწყება',
     titleErase: 'სწორი',
-    titleEnd: ' რეპეტიტორით.',
+    titleEnd: ' რეპეტიტორით',
     demoLabel: 'მაგალითი',
     demoTitle: 'რიგი იცვლება, ნიშანი არა.',
     demoText: 'შეცვალე დალაგება. VIP რეპეტიტორები რეკომენდებულებში მაღლა ინაცვლებენ; ნიშანი კი ზუსტად ისეთივე რჩება, როგორიც მოსწავლეებმა დატოვეს.',

@@ -98,7 +98,7 @@ export const EN_DICTIONARY = {
   home: {
     titleStart: 'Learning starts with the',
     titleErase: 'right',
-    titleEnd: ' tutor.',
+    titleEnd: ' tutor',
     demoLabel: 'Example tutors',
     demoTitle: 'Order changes. Marks don’t.',
     demoText: 'Switch the order. VIP tutors move up in Recommended; every mark stays exactly where students left it.',
