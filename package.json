@@ -13,6 +13,7 @@
     "test:cov": "vitest run --coverage",
     "typecheck": "tsc --noEmit",
     "migrate:roles": "node --env-file=.env scripts/migrate-user-roles.mjs",
+    "migrate:subjects": "node --env-file=.env scripts/migrate-removed-subjects.mjs",
     "prepare": "husky"
   },
   "dependencies": {

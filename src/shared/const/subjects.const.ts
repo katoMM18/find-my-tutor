@@ -6,8 +6,8 @@ export type SubjectCategory = {
 export const SUBJECT_CATALOG: SubjectCategory[] = [
   { label: 'Languages', subjects: ['English', 'Spanish', 'German', 'French', 'Georgian', 'Russian', 'SecondLanguage'] },
   { label: 'Science', subjects: ['Mathematics', 'Physics', 'Chemistry', 'Biology'] },
-  { label: 'Programming', subjects: ['JavaScript', 'TypeScript', 'React', 'Python', 'Software Engineering'] },
-  { label: 'Humanities', subjects: ['History', 'Geography', 'Literature', 'Economics', 'Art', 'Civics'] },
+  { label: 'Programming', subjects: ['JavaScript', 'TypeScript', 'React', 'Python'] },
+  { label: 'Humanities', subjects: ['History', 'Geography', 'Literature', 'Art', 'Drawing', 'Civics'] },
 ];
 
 // "Second foreign language" is chosen together with the language itself and stored as "SecondLanguage:German".
@@ -41,7 +41,6 @@ export const RATING_VALUES = ['4', '4.5'];
 export const SUBJECT_ALIASES: Record<string, string> = {
   math: 'Mathematics',
   maths: 'Mathematics',
-  softwareengineering: 'Software Engineering',
   js: 'JavaScript',
   ts: 'TypeScript',
 };

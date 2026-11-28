@@ -13,7 +13,7 @@ import {
 describe('subject normalisation', () => {
   it('maps casing, spacing and aliases onto the catalog', () => {
     expect(normalizeSubject('english')).toBe('English');
-    expect(normalizeSubject('SoftwareEngineering')).toBe('Software Engineering');
+    expect(normalizeSubject('js')).toBe('JavaScript');
     expect(normalizeSubject('math')).toBe('Mathematics');
   });
 
@@ -25,7 +25,7 @@ describe('subject normalisation', () => {
 describe('paperForSubject', () => {
   it('maps a subject to its group paper', () => {
     expect(paperForSubject('Mathematics')).toBe('bg-paper-lemon');
-    expect(paperForSubject('SoftwareEngineering')).toBe('bg-paper-peach');
+    expect(paperForSubject('Python')).toBe('bg-paper-peach');
   });
 
   it('falls back to white paper', () => {
