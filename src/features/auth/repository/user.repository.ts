@@ -1,4 +1,5 @@
 import { UserDocument, UserModel } from '@/features/auth/schema/user.schema';
+import { type AccountRole } from '@/shared/const/roles.const';
 import { mongo } from '@/shared/lib/mongo';
 
 export const userRepository = {
@@ -19,8 +20,7 @@ export const userRepository = {
     return { items };
   },
 
-  // Roles are granted by hand in MongoDB, never at sign-up.
-  async create(data: Omit<UserDocument, '_id' | 'createdAt' | 'updatedAt' | 'roles'>): Promise<string> {
+  async create(data: Omit<UserDocument, '_id' | 'createdAt' | 'updatedAt' | 'role'>): Promise<string> {
     await mongo.connect();
     const doc = await UserModel.create(data);
     return doc._id.toString();
@@ -29,6 +29,13 @@ export const userRepository = {
   async updateById(id: string, data: Partial<UserDocument>): Promise<boolean> {
     await mongo.connect();
     const result = await UserModel.findByIdAndUpdate(id, { $set: data });
+    return result !== null;
+  },
+
+  // Writes the full roles list and drops the old single `role` field.
+  async setRoles(id: string, roles: AccountRole[]): Promise<boolean> {
+    await mongo.connect();
+    const result = await UserModel.findByIdAndUpdate(id, { $set: { roles }, $unset: { role: '' } });
     return result !== null;
   },
 

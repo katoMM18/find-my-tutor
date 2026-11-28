@@ -27,6 +27,7 @@ vi.mock('next-auth/providers/google', () => ({
 vi.mock('@/features/auth/repository/user.repository', () => ({
   userRepository: {
     findByEmail: vi.fn(),
+    setRoles: vi.fn(),
   },
 }));
 
@@ -47,7 +48,7 @@ const fakeUser = {
   email: 'alice@example.com',
   // sha256('123456') matches value used in auth.service.spec.ts
   passwordHash: '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92',
-  role: 'teacher' as const,
+  roles: ['teacher'],
   avatar: 'https://example.com/avatar.png',
 };
 
@@ -100,6 +101,22 @@ describe('auth callbacks: jwt', () => {
     expect(token.id).toBe('507f1f77bcf86cd799439011');
     expect(token.role).toBe('teacher');
     expect(token.avatar).toBe('https://example.com/avatar.png');
+  });
+
+  it('rewrites an old single-role document into the roles list once', async () => {
+    mockRepo.findByEmail.mockResolvedValueOnce({ ...fakeUser, roles: [], role: 'admin' } as never);
+    const token = await capturedConfig.callbacks.jwt({ token: { email: 'alice@example.com' }, user: undefined });
+    expect(mockRepo.setRoles).toHaveBeenCalledWith('507f1f77bcf86cd799439011', ['student', 'admin']);
+    expect(token.role).toBe('student');
+    expect(token.isAdmin).toBe(true);
+  });
+
+  it('does not rewrite documents that already use the roles list', async () => {
+    mockRepo.findByEmail.mockResolvedValueOnce({ ...fakeUser, roles: ['teacher', 'admin'] } as never);
+    const token = await capturedConfig.callbacks.jwt({ token: { email: 'alice@example.com' }, user: undefined });
+    expect(mockRepo.setRoles).not.toHaveBeenCalled();
+    expect(token.roles).toEqual(['teacher', 'admin']);
+    expect(token.isAdmin).toBe(true);
   });
 
   it('defaults role to "student" when DB user not found', async () => {

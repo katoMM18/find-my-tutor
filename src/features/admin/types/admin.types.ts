@@ -1,6 +1,7 @@
 import { type Types } from 'mongoose';
 
 import { type ADMIN_COLLECTION_KEYS } from '@/shared/const/admin.const';
+import { type AccountRole } from '@/shared/const/roles.const';
 
 export type AdminCollectionKey = (typeof ADMIN_COLLECTION_KEYS)[number];
 
@@ -101,7 +102,7 @@ export type AdminRecentUser = {
   _id: string;
   name: string;
   email: string;
-  role: string;
+  roles: AccountRole[];
   createdAt: string | null;
 };
 

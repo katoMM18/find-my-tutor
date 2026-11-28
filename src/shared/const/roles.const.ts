@@ -1,12 +1,10 @@
-// Every account has exactly one role. 'teacher' is shown as "Tutor" in the interface.
-// Admins can open /admin. Sign-up only offers student and teacher; admin is given from the admin panel or MongoDB.
+// A user holds a list of roles. Exactly one marketplace role (student or teacher, shown as "Tutor") decides which side
+// of the site they use; 'admin' can be added on top and opens /admin. Sign-up only offers student and teacher;
+// admin is granted from the admin panel or MongoDB: db.users.updateOne({ email }, { $addToSet: { roles: 'admin' } })
 export const ACCOUNT_ROLES = ['student', 'teacher', 'admin'] as const;
 
 export type AccountRole = (typeof ACCOUNT_ROLES)[number];
 
-// Extra permissions on top of the role. An admin who switches to student or tutor keeps 'admin' here.
-// Can also be granted by hand in MongoDB:
-// db.users.updateOne({ email: 'you@example.com' }, { $addToSet: { roles: 'admin' } })
-export const USER_ROLES = ['admin'] as const;
+export const MARKETPLACE_ROLES = ['student', 'teacher'] as const;
 
-export type UserRole = (typeof USER_ROLES)[number];
+export type MarketplaceRole = (typeof MARKETPLACE_ROLES)[number];

@@ -92,9 +92,13 @@ export const AdminOverviewPanel = () => {
                       <p className="truncate text-sm text-muted-foreground">{user.email}</p>
                     </div>
                     <div className="flex shrink-0 flex-col items-end gap-1">
-                      <Badge variant={user.role === 'admin' ? 'default' : user.role === 'teacher' ? 'soft' : 'muted'}>
-                        {t.admin.roles[user.role] ?? user.role}
-                      </Badge>
+                      <span className="flex flex-wrap justify-end gap-1">
+                        {user.roles.map((role) => (
+                          <Badge key={role} variant={role === 'admin' ? 'default' : role === 'teacher' ? 'soft' : 'muted'}>
+                            {t.admin.roles[role] ?? role}
+                          </Badge>
+                        ))}
+                      </span>
                       {user.createdAt && <span className="text-xs text-muted-foreground">{relative(user.createdAt)}</span>}
                     </div>
                   </li>

@@ -1,6 +1,6 @@
 import mongoose, { Schema, InferSchemaType } from 'mongoose';
 
-import { ACCOUNT_ROLES, USER_ROLES } from '@/shared/const/roles.const';
+import { ACCOUNT_ROLES } from '@/shared/const/roles.const';
 
 const UserSchema = new Schema(
   {
@@ -8,11 +8,12 @@ const UserSchema = new Schema(
     email: { type: String, required: true, unique: true },
     passwordHash: { type: String, required: false, default: '' },
     avatar: { type: String, required: false },
-    role: { type: String, enum: ACCOUNT_ROLES, default: 'student', required: true },
+    // One marketplace role (student or teacher) plus optional extras such as 'admin'. See roles.const.ts.
+    roles: { type: [{ type: String, enum: ACCOUNT_ROLES }], default: ['student'] },
+    // Old single-role field. Read through accountRoles() and removed from the document on the next sign-in.
+    role: { type: String, required: false },
     // false only for new email sign-ups until they enter their code; accounts from before verification existed have no value.
     emailVerified: { type: Boolean, required: false },
-    // Legacy: extra permissions such as 'admin', added by hand in MongoDB before admin became a role. Never set by the app.
-    roles: { type: [{ type: String, enum: USER_ROLES }], default: [] },
   },
   { timestamps: true }
 );

@@ -86,6 +86,6 @@ export const adminRepository = {
 
   async recentUsers(limit: number): Promise<AdminRawDocument[]> {
     await mongo.connect();
-    return UserModel.find({}, { name: 1, email: 1, role: 1, createdAt: 1 }).sort({ _id: -1 }).limit(limit).lean<AdminRawDocument[]>().exec();
+    return UserModel.find({}, { name: 1, email: 1, role: 1, roles: 1, createdAt: 1 }).sort({ _id: -1 }).limit(limit).lean<AdminRawDocument[]>().exec();
   },
 };

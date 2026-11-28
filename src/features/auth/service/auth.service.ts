@@ -3,6 +3,7 @@ import { User } from '@/features/auth/types/auth.types';
 import { ChangeRoleType, LoginType, SignUpType } from '@/features/auth/validations/auth.validation';
 import { ServiceResult } from '@/shared/types/common';
 import { hashPassword } from '@/shared/utils/password';
+import { accountRoles, marketplaceRole, withMarketplaceRole } from '@/shared/utils/roles';
 
 export async function registerService(
   input: SignUpType
@@ -14,7 +15,7 @@ export async function registerService(
     name: input.fullName,
     email: input.email,
     passwordHash: hashPassword(input.password),
-    role: input.role,
+    roles: [input.role],
     emailVerified: false,
   });
 
@@ -35,7 +36,7 @@ export async function loginService(input: LoginType): Promise<ServiceResult<User
       id: user._id.toString(),
       name: user.name,
       email: user.email,
-      role: user.role as 'teacher' | 'student',
+      role: marketplaceRole(accountRoles(user)),
       avatar: user.avatar ?? undefined,
     },
     status: 200,
@@ -51,7 +52,7 @@ export async function getUserByIdService(id: string): Promise<ServiceResult<User
       id: user._id.toString(),
       name: user.name,
       email: user.email,
-      role: user.role as 'teacher' | 'student',
+      role: marketplaceRole(accountRoles(user)),
       avatar: user.avatar ?? undefined,
     },
     status: 200,
@@ -77,7 +78,7 @@ export async function upsertOAuthUserService(data: {
     name: data.name,
     email: data.email,
     passwordHash: '',
-    role: 'student',
+    roles: ['student'],
     avatar: data.avatar ?? undefined,
     emailVerified: true,
   });
@@ -91,11 +92,11 @@ export async function changeRoleService(
 ): Promise<ServiceResult<ChangeRoleType>> {
   const user = await userRepository.findById(userId);
   if (!user) return { data: { error: 'NOT_FOUND' }, status: 404 };
-  if (user.role === input.role) return { data: { role: input.role }, status: 200 };
+  const roles = accountRoles(user);
+  if (marketplaceRole(roles) === input.role) return { data: { role: input.role }, status: 200 };
 
-  // An admin who becomes a student or tutor keeps the admin panel: admin moves to the extra 'roles' permission.
-  const roles = user.role === 'admin' && !user.roles?.includes('admin') ? [...(user.roles ?? []), 'admin' as const] : undefined;
-  const updated = await userRepository.updateById(userId, roles ? { role: input.role, roles } : { role: input.role });
+  // Only the student/tutor side changes; extra roles such as admin stay.
+  const updated = await userRepository.setRoles(userId, withMarketplaceRole(roles, input.role));
   if (!updated) return { data: { error: 'UPDATE_FAILED' }, status: 500 };
 
   return { data: { role: input.role }, status: 200 };

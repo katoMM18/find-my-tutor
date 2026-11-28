@@ -59,8 +59,8 @@ describe('getAdminOverviewService', () => {
     const result = await getAdminOverviewService();
     expect(result.status).toBe(200);
     expect(result.data).toMatchObject({ averageRating: 4.5, collectionCounts: { users: 3, authTokens: 3 } });
-    expect(repo.count).toHaveBeenCalledWith('users', { role: 'teacher' });
-    expect(repo.count).toHaveBeenCalledWith('users', { role: 'admin' });
+    expect(repo.count).toHaveBeenCalledWith('users', { roles: 'teacher' });
+    expect(repo.count).toHaveBeenCalledWith('users', { roles: 'admin' });
   });
 });
 
@@ -89,27 +89,27 @@ describe('createAdminDocumentService', () => {
   it('stores a hashed password for a new user, never the password itself', async () => {
     repo.create.mockResolvedValueOnce(OTHER_ID);
     repo.findById.mockResolvedValueOnce({ _id: objectId(OTHER_ID), name: 'Nino' } as never);
-    const values = { name: 'Nino', email: 'Nino@Example.com', role: 'teacher', password: 'longenough', emailVerified: true };
+    const values = { name: 'Nino', email: 'Nino@Example.com', roles: 'teacher, admin', password: 'longenough', emailVerified: true };
     const result = await createAdminDocumentService('users', { values });
     expect(result.status).toBe(201);
     expect(repo.create).toHaveBeenCalledWith('users', {
       name: 'Nino',
       email: 'nino@example.com',
-      role: 'teacher',
+      roles: ['teacher', 'admin'],
       emailVerified: true,
       passwordHash: hashPassword('longenough'),
     });
   });
 
   it('requires a password for a new user', async () => {
-    const result = await createAdminDocumentService('users', { values: { name: 'Nino', email: 'n@example.com', role: 'student' } });
+    const result = await createAdminDocumentService('users', { values: { name: 'Nino', email: 'n@example.com', roles: 'student' } });
     expect(result).toEqual({ data: { error: 'INVALID_FIELD', field: 'password', reason: 'REQUIRED' }, status: 400 });
     expect(repo.create).not.toHaveBeenCalled();
   });
 
   it('rejects a value outside the allowed options', async () => {
-    const result = await createAdminDocumentService('users', { values: { name: 'N', email: 'n@example.com', role: 'owner', password: 'longenough' } });
-    expect(result.data).toEqual({ error: 'INVALID_FIELD', field: 'role', reason: 'INVALID' });
+    const result = await createAdminDocumentService('users', { values: { name: 'N', email: 'n@example.com', roles: 'owner', password: 'longenough' } });
+    expect(result.data).toEqual({ error: 'INVALID_FIELD', field: 'roles', reason: 'INVALID' });
   });
 
   it('refuses collections that cannot be created from the panel', async () => {
@@ -127,8 +127,8 @@ describe('updateAdminDocumentService', () => {
   beforeEach(() => vi.clearAllMocks());
 
   it('stops an admin from removing their own admin role', async () => {
-    repo.findById.mockResolvedValueOnce({ _id: objectId(ADMIN_ID), role: 'admin' } as never);
-    const result = await updateAdminDocumentService('users', ADMIN_ID, { values: { role: 'student' } }, ADMIN_ID);
+    repo.findById.mockResolvedValueOnce({ _id: objectId(ADMIN_ID), roles: ['student', 'admin'] } as never);
+    const result = await updateAdminDocumentService('users', ADMIN_ID, { values: { roles: 'student' } }, ADMIN_ID);
     expect(result).toEqual({ data: { error: 'CANNOT_DEMOTE_SELF' }, status: 403 });
     expect(repo.updateById).not.toHaveBeenCalled();
   });

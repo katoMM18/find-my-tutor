@@ -21,6 +21,7 @@ import {
 import { ADMIN_COLLECTION_KEYS, ADMIN_COLLECTIONS, ADMIN_PAGE_SIZE } from '@/shared/const/admin.const';
 import { type ServiceResult } from '@/shared/types/common';
 import { hashPassword } from '@/shared/utils/password';
+import { rolesFromValues } from '@/shared/utils/roles';
 
 const NEW_USER_WINDOW_DAYS = 7;
 const RECENT_USERS = 6;
@@ -84,9 +85,9 @@ export async function getAdminOverviewService(): Promise<ServiceResult<AdminOver
   const [users, students, tutors, admins, verifiedTutors, pendingVerifications, vipTutors, openRequests, conversations, messages, ratings, newUsers] =
     await Promise.all([
       adminRepository.count('users'),
-      adminRepository.count('users', { role: 'student' }),
-      adminRepository.count('users', { role: 'teacher' }),
-      adminRepository.count('users', { role: 'admin' }),
+      adminRepository.count('users', { roles: 'student' }),
+      adminRepository.count('users', { roles: 'teacher' }),
+      adminRepository.count('users', { roles: 'admin' }),
       adminRepository.count('teacherProfiles', { verified: true }),
       adminRepository.count('tutorVerifications', { status: 'pending' }),
       adminRepository.count('vipSubscriptions', { status: { $ne: 'none' } }),
@@ -126,7 +127,7 @@ export async function getAdminOverviewService(): Promise<ServiceResult<AdminOver
       _id: plain._id,
       name: typeof plain.name === 'string' ? plain.name : '',
       email: typeof plain.email === 'string' ? plain.email : '',
-      role: typeof plain.role === 'string' ? plain.role : 'student',
+      roles: rolesFromValues(plain.roles, plain.role),
       createdAt: typeof plain.createdAt === 'string' ? plain.createdAt : null,
     };
   });
@@ -169,6 +170,7 @@ export async function createAdminDocumentService(
   const data = { ...parsed.data };
   if (key === 'users') {
     if (typeof data.password !== 'string') return fieldError({ field: 'password', reason: 'REQUIRED' });
+    if (Array.isArray(data.roles)) data.roles = rolesFromValues(data.roles);
     data.passwordHash = hashPassword(data.password);
     delete data.password;
   }
@@ -202,10 +204,8 @@ export async function updateAdminDocumentService(
 
   const data = { ...parsed.data };
   if (key === 'users') {
-    // An admin cannot take the admin role away from themselves and lock everyone out.
-    if (id === actorId && existing.role === 'admin' && data.role !== undefined && data.role !== 'admin') {
-      return { data: { error: 'CANNOT_DEMOTE_SELF' }, status: 403 };
-    }
+    if (id === actorId && Array.isArray(data.roles) && !data.roles.includes('admin')) return { data: { error: 'CANNOT_DEMOTE_SELF' }, status: 403 };
+    if (Array.isArray(data.roles)) Object.assign(data, { roles: rolesFromValues(data.roles), role: null });
     if (typeof data.password === 'string') data.passwordHash = hashPassword(data.password);
     delete data.password;
   }

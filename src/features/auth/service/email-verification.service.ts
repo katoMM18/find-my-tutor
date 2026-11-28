@@ -1,11 +1,13 @@
 import { randomInt } from 'crypto';
 
+
 import { authTokenRepository } from '@/features/auth/repository/auth-token.repository';
 import { userRepository } from '@/features/auth/repository/user.repository';
 import { sendVerificationCodeEmail, sendWelcomeEmail } from '@/features/auth/service/auth-email.service';
 import { type Locale } from '@/shared/const/i18n.const';
 import { ServiceResult } from '@/shared/types/common';
 import { hashToken } from '@/shared/utils/password';
+import { accountRoles, marketplaceRole } from '@/shared/utils/roles';
 
 export const VERIFICATION_CODE_TTL_MS = 15 * 60 * 1000;
 export const VERIFICATION_RESEND_COOLDOWN_MS = 60 * 1000;
@@ -51,7 +53,7 @@ export async function verifyEmailService(userId: string, code: string, locale: L
 
   await authTokenRepository.markUsed(token._id.toString());
   await userRepository.updateById(userId, { emailVerified: true });
-  await sendWelcomeEmail({ email: user.email, name: user.name }, user.role === 'teacher' ? 'teacher' : 'student', locale);
+  await sendWelcomeEmail({ email: user.email, name: user.name }, marketplaceRole(accountRoles(user)), locale);
 
   return { data: { verified: true }, status: 200 };
 }

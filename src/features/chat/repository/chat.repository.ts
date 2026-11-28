@@ -10,7 +10,7 @@ export const chatRepository = {
   async findUserById(id: string) {
     await mongo.connect();
     if (!mongoose.isValidObjectId(id)) return null;
-    return UserModel.findById(id).select('name avatar role').lean().exec();
+    return UserModel.findById(id).select('name avatar role roles').lean().exec();
   },
 
   async findTeacherProfileIdByUserId(userId: string): Promise<string | null> {

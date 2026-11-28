@@ -1,9 +1,11 @@
 import mongoose from 'mongoose';
 
+
 import { chatRepository } from '@/features/chat/repository/chat.repository';
 import { PublicConversation, PublicMessage } from '@/features/chat/types/chat.types';
 import { CreateConversationInput, SendMessageInput } from '@/features/chat/validations/chat.validation';
 import { ServiceResult } from '@/shared/types/common';
+import { accountRoles, marketplaceRole } from '@/shared/utils/roles';
 
 type ParticipantInfo = {
   name: string;
@@ -14,7 +16,7 @@ type ParticipantInfo = {
 
 const loadParticipant = async (participantId: string | undefined): Promise<ParticipantInfo> => {
   const user = participantId ? await chatRepository.findUserById(participantId) : null;
-  const role = user?.role === 'teacher' ? 'teacher' : 'student';
+  const role = marketplaceRole(accountRoles(user));
   const profileId =
     participantId && role === 'teacher'
       ? await chatRepository.findTeacherProfileIdByUserId(participantId)
@@ -121,7 +123,7 @@ const RESPONSE_CAP_MINUTES = 3 * 24 * 60;
 // When a tutor answers a conversation the student started, fold that wait into the tutor's running average.
 const recordTutorResponse = async (userId: string, conversationId: string, sentAt: Date) => {
   const sender = await chatRepository.findUserById(userId);
-  if (sender?.role !== 'teacher') return;
+  if (!sender || marketplaceRole(accountRoles(sender)) !== 'teacher') return;
   if ((await chatRepository.countMessagesBySender(conversationId, userId)) !== 1) return;
 
   const first = await chatRepository.findFirstMessage(conversationId);

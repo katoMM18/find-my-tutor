@@ -13,7 +13,7 @@ export const ADMIN_PEOPLE_COLLECTIONS: AdminCollection[] = [
     fields: [
       { key: 'name', type: 'text', required: true, inTable: true },
       { key: 'email', type: 'email', required: true, inTable: true },
-      { key: 'role', type: 'select', options: ACCOUNT_ROLES, required: true, inTable: true },
+      { key: 'roles', type: 'stringList', options: ACCOUNT_ROLES, required: true, inTable: true },
       { key: 'emailVerified', type: 'boolean', inTable: true },
       { key: 'avatar', type: 'text' },
       { key: 'password', type: 'password' },
