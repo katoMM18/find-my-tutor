@@ -4,7 +4,8 @@ export const ACCOUNT_ROLES = ['student', 'teacher', 'admin'] as const;
 
 export type AccountRole = (typeof ACCOUNT_ROLES)[number];
 
-// Legacy extra permissions on top of the role, granted by hand in MongoDB before admin became a role:
+// Extra permissions on top of the role. An admin who switches to student or tutor keeps 'admin' here.
+// Can also be granted by hand in MongoDB:
 // db.users.updateOne({ email: 'you@example.com' }, { $addToSet: { roles: 'admin' } })
 export const USER_ROLES = ['admin'] as const;
 

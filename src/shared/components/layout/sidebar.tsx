@@ -52,7 +52,8 @@ export const Sidebar = ({ className, onNavigate }: SidebarProps) => {
   const { t } = useT();
   const { data: session } = useSession();
   const sessionUser = session?.user as { role?: AccountRole; isAdmin?: boolean } | undefined;
-  const roleItems = sessionUser?.role === 'admin' ? [] : sessionUser?.role === 'teacher' ? TEACHER_NAV_ITEMS : STUDENT_NAV_ITEMS;
+  // Admins use the site like everyone else; the admin links are added below.
+  const roleItems = sessionUser?.role === 'teacher' ? TEACHER_NAV_ITEMS : STUDENT_NAV_ITEMS;
   const items = [...roleItems, ...(sessionUser?.isAdmin ? ADMIN_NAV_ITEMS : [])];
   const listItems = items.filter((item) => !item.featured);
   const featuredItems = items.filter((item) => item.featured);

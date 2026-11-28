@@ -96,7 +96,7 @@ export const Header = ({ onOpenMenu, menuOpen = false }: HeaderProps) => {
             <LanguageSwitcher />
             <ThemeToggle />
           </div>
-          {(sessionUser?.role === 'teacher' || sessionUser?.role === 'student') && (
+          {sessionUser && (
             <Link
               href="/subscription"
               aria-label={t.nav.billing}
