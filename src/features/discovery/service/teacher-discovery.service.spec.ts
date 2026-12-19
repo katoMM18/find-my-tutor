@@ -37,7 +37,7 @@ const teacher = (overrides: Partial<PublicTeacher> = {}): PublicTeacher => ({
   availableDays: [1, 3],
   timezone: null,
   vipStatus: 'none',
-  pricePerLesson: 40,
+  pricePerMonth: 40,
   lessonFormats: ['online'],
   areas: [],
   acceptingStudents: true,
@@ -138,11 +138,11 @@ describe('teacher discovery service', () => {
     it('stretches the budget, skips tutors not taking students and returns the top three', async () => {
       mockRepository.findMany.mockResolvedValueOnce({
         items: [
-          row({ id: 'a', pricePerLesson: 58 }),
-          row({ id: 'b', pricePerLesson: 30, verified: true }),
+          row({ id: 'a', pricePerMonth: 58 }),
+          row({ id: 'b', pricePerMonth: 30, verified: true }),
           row({ id: 'c', acceptingStudents: false }),
-          row({ id: 'd', pricePerLesson: 45 }),
-          row({ id: 'e', pricePerLesson: 40 }),
+          row({ id: 'd', pricePerMonth: 45 }),
+          row({ id: 'e', pricePerMonth: 40 }),
         ],
         total: 5,
       });

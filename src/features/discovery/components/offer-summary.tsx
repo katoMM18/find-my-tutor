@@ -22,9 +22,9 @@ export const OfferSummary = ({ teacher }: OfferSummaryProps) => {
 
   return (
     <div className="paper rounded-lg p-5">
-      {teacher.pricePerLesson !== null ? (
+      {teacher.pricePerMonth !== null ? (
         <p className="font-heading text-4xl font-extrabold tabular-nums tracking-tight">
-          {teacher.pricePerLesson} ₾ <span className="font-sans text-sm font-medium text-muted-foreground">{t.profile.perLesson}</span>
+          {teacher.pricePerMonth} ₾ <span className="font-sans text-sm font-medium text-muted-foreground">{t.profile.perMonth}</span>
         </p>
       ) : (
         <p className="font-semibold">{t.profile.priceOnRequest}</p>

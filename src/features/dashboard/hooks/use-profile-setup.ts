@@ -14,7 +14,7 @@ type Profile = {
   subjects?: string[];
   experienceYears?: number;
   education?: string;
-  pricePerLesson?: number | null;
+  pricePerMonth?: number | null;
 };
 
 type Availability = {
@@ -78,7 +78,7 @@ export const useProfileSetup = (role: 'teacher' | 'student') => {
         icon: UserRound,
         // Same bar the public search applies: a real introduction, subjects and a price.
         complete: Boolean(
-          (profile?.bio?.trim().length ?? 0) >= LISTING_MIN_BIO_LENGTH && profile?.subjects?.length && profile.pricePerLesson
+          (profile?.bio?.trim().length ?? 0) >= LISTING_MIN_BIO_LENGTH && profile?.subjects?.length && profile.pricePerMonth
         ),
       },
       photoStep,

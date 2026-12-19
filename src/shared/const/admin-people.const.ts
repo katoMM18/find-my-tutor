@@ -27,7 +27,7 @@ export const ADMIN_PEOPLE_COLLECTIONS: AdminCollection[] = [
       { key: 'userId', type: 'objectId', required: true, inTable: true },
       { key: 'headline', type: 'text', inTable: true },
       { key: 'subjects', type: 'stringList', inTable: true },
-      { key: 'pricePerLesson', type: 'number', inTable: true },
+      { key: 'pricePerMonth', type: 'number', inTable: true },
       { key: 'verified', type: 'boolean', inTable: true },
       { key: 'acceptingStudents', type: 'boolean' },
       { key: 'freeIntro', type: 'boolean' },

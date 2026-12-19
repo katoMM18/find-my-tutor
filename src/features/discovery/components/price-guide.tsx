@@ -8,7 +8,7 @@ import { useT } from '@/shared/hooks/use-t';
 import { cn } from '@/shared/lib/utils';
 
 type PriceGuideProps = {
-  teacher: Pick<PublicTeacher, 'subjects' | 'areas' | 'pricePerLesson'>;
+  teacher: Pick<PublicTeacher, 'subjects' | 'areas' | 'pricePerMonth'>;
   className?: string;
 };
 
@@ -21,9 +21,9 @@ export const PriceGuideNote = ({ teacher, className }: PriceGuideProps) => {
   const mainSubject = teacher.subjects[0];
   const guide = usePriceGuide(mainSubject, teacher.areas[0]);
 
-  if (!guide || guide.median === null || teacher.pricePerLesson === null || !mainSubject) return null;
+  if (!guide || guide.median === null || teacher.pricePerMonth === null || !mainSubject) return null;
 
-  const difference = teacher.pricePerLesson - guide.median;
+  const difference = teacher.pricePerMonth - guide.median;
   const comparison =
     Math.abs(difference) <= TYPICAL_RANGE_GEL
       ? t.priceGuide.typical

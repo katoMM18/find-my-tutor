@@ -12,7 +12,7 @@ const TeacherProfileSchema = new Schema(
     experienceYears: { type: Number, default: 0, min: 0, max: 80 },
     education: { type: String, default: '', maxlength: 1000 },
     qualifications: { type: String, default: '', maxlength: 2000 },
-    pricePerLesson: { type: Number, required: false, min: PRICE_MIN_GEL, max: PRICE_MAX_GEL },
+    pricePerMonth: { type: Number, required: false, min: PRICE_MIN_GEL, max: PRICE_MAX_GEL },
     lessonFormats: { type: [{ type: String, enum: LESSON_FORMATS }], default: ['online'] },
     areas: { type: [{ type: String, enum: LESSON_AREAS }], default: [] },
     acceptingStudents: { type: Boolean, default: true },

@@ -23,9 +23,9 @@ export const LESSON_AREAS = [...TBILISI_DISTRICTS, ...OTHER_CITIES] as const;
 
 export type LessonArea = (typeof LESSON_AREAS)[number];
 
-// Price per 60-minute lesson, in Georgian lari.
-export const PRICE_MIN_GEL = 5;
-export const PRICE_MAX_GEL = 500;
+// Tutor price per month, in Georgian lari.
+export const PRICE_MIN_GEL = 20;
+export const PRICE_MAX_GEL = 5000;
 
 // Discovery price filter presets: "up to N ₾".
-export const MAX_PRICE_FILTERS = ['30', '50', '80', '120'] as const;
+export const MAX_PRICE_FILTERS = ['150', '250', '400', '600'] as const;

@@ -42,8 +42,8 @@ export const ShortlistCompare = () => {
   const rows: Row[] = [
     {
       label: t.lessons.price,
-      cell: (teacher) => (teacher.pricePerLesson !== null ? fmt(t.lessons.pricePerLesson, { price: teacher.pricePerLesson }) : '-'),
-      best: (list) => bestBy(list, (teacher) => teacher.pricePerLesson, true),
+      cell: (teacher) => (teacher.pricePerMonth !== null ? fmt(t.lessons.pricePerMonth, { price: teacher.pricePerMonth }) : '-'),
+      best: (list) => bestBy(list, (teacher) => teacher.pricePerMonth, true),
     },
     {
       label: t.shortlist.nextFree,

@@ -18,7 +18,7 @@ export const SORT_STAGES: Record<TeacherSort, Record<string, 1 | -1>> = {
 // Listed flyers only. Profile fields first (cheap, before any lookup): a price, believable experience, subjects, a real intro.
 export const listedProfileMatch: PipelineStage.Match = {
   $match: {
-    pricePerLesson: { $gt: 0 },
+    pricePerMonth: { $gt: 0 },
     experienceYears: { $lte: LISTING_MAX_EXPERIENCE_YEARS },
     'subjects.0': { $exists: true },
     $expr: { $gte: [{ $strLenCP: { $trim: { input: { $ifNull: ['$bio', ''] } } } }, LISTING_MIN_BIO_LENGTH] },
@@ -38,7 +38,7 @@ export const listedFlagStage: PipelineStage.Set = {
   $set: {
     listed: {
       $and: [
-        { $gt: [{ $ifNull: ['$pricePerLesson', 0] }, 0] },
+        { $gt: [{ $ifNull: ['$pricePerMonth', 0] }, 0] },
         { $lte: ['$experienceYears', LISTING_MAX_EXPERIENCE_YEARS] },
         { $gt: [{ $size: { $ifNull: ['$subjects', []] } }, 0] },
         { $gte: [{ $strLenCP: { $trim: { input: { $ifNull: ['$bio', ''] } } } }, LISTING_MIN_BIO_LENGTH] },
@@ -142,7 +142,7 @@ export const publicProjection: PipelineStage.Project = {
     rating: 1, reviewCount: 1, availableDays: 1,
     timezone: { $ifNull: ['$availability.timezone', null] },
     vipStatus: 1,
-    pricePerLesson: { $ifNull: ['$pricePerLesson', null] },
+    pricePerMonth: { $ifNull: ['$pricePerMonth', null] },
     lessonFormats: { $ifNull: ['$lessonFormats', ['online']] },
     areas: { $ifNull: ['$areas', []] },
     acceptingStudents: { $ifNull: ['$acceptingStudents', true] },

@@ -174,8 +174,8 @@ export const TeacherProfilePage = ({ id }: { id: string }) => {
         <div className="paper fixed inset-x-3 bottom-3 z-30 flex items-center gap-2 rounded-lg p-2 lg:hidden">
           <div className="min-w-0 flex-1 px-2">
             <p className="truncate text-sm font-semibold">{name}</p>
-            {teacher.pricePerLesson !== null && (
-              <p className="text-xs text-muted-foreground">{fmt(t.lessons.pricePerLesson, { price: teacher.pricePerLesson })}</p>
+            {teacher.pricePerMonth !== null && (
+              <p className="text-xs text-muted-foreground">{fmt(t.lessons.pricePerMonth, { price: teacher.pricePerMonth })}</p>
             )}
           </div>
           <SaveTutorButton teacherId={teacher.id} name={name} className="h-11 rounded-lg" />

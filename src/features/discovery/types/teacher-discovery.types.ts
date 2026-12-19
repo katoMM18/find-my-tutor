@@ -34,7 +34,7 @@ export type PublicTeacher = {
   availableDays: number[];
   timezone: string | null;
   vipStatus: VipStatus;
-  pricePerLesson: number | null;
+  pricePerMonth: number | null;
   lessonFormats: LessonFormat[];
   areas: LessonArea[];
   acceptingStudents: boolean;

@@ -14,6 +14,7 @@
     "typecheck": "tsc --noEmit",
     "migrate:roles": "node --env-file=.env scripts/migrate-user-roles.mjs",
     "migrate:subjects": "node --env-file=.env scripts/migrate-removed-subjects.mjs",
+    "migrate:prices": "node --env-file=.env scripts/migrate-monthly-prices.mjs",
     "prepare": "husky"
   },
   "dependencies": {

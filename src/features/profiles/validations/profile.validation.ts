@@ -19,7 +19,7 @@ export const TeacherProfileSchema = z.object({
   qualifications: z.string().max(2000),
   certificates: z.array(QualificationSchema).max(20),
   licenses: z.array(QualificationSchema).max(20),
-  pricePerLesson: z.number().int().min(PRICE_MIN_GEL).max(PRICE_MAX_GEL).nullable(),
+  pricePerMonth: z.number().int().min(PRICE_MIN_GEL).max(PRICE_MAX_GEL).nullable(),
   lessonFormats: z.array(z.enum(LESSON_FORMATS)).min(1).max(LESSON_FORMATS.length),
   areas: z.array(z.enum(LESSON_AREAS)).max(LESSON_AREAS.length),
   acceptingStudents: z.boolean(),

@@ -92,8 +92,8 @@ export function scoreTutor(teacher: PublicTeacher, answers: MatchType): TutorMat
     if (shared.length > 0) reasons.push({ kind: 'days', days: shared });
   }
 
-  if (answers.budget !== null && teacher.pricePerLesson !== null) {
-    const difference = answers.budget - teacher.pricePerLesson;
+  if (answers.budget !== null && teacher.pricePerMonth !== null) {
+    const difference = answers.budget - teacher.pricePerMonth;
     score += difference >= 0 ? 3 + Math.min(difference, 20) / 10 : -1;
     reasons.push({ kind: 'budget', difference });
   }

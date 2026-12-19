@@ -35,9 +35,9 @@ export const LessonOfferSection = ({ form }: LessonOfferSectionProps) => {
           min={PRICE_MIN_GEL}
           max={PRICE_MAX_GEL}
           className="w-32"
-          {...form.register('pricePerLesson', { setValueAs: (value) => (value === '' || value === null ? null : Number(value)) })}
+          {...form.register('pricePerMonth', { setValueAs: (value) => (value === '' || value === null ? null : Number(value)) })}
         />
-        {form.formState.errors.pricePerLesson && (
+        {form.formState.errors.pricePerMonth && (
           <p className="text-sm text-destructive">{fmt(t.lessons.upTo, { price: PRICE_MAX_GEL })}</p>
         )}
       </div>

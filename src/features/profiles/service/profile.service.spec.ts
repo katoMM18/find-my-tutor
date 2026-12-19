@@ -33,7 +33,7 @@ describe('profile service', () => {
         qualifications: '',
         certificates: [],
         licenses: [],
-        pricePerLesson: null,
+        pricePerMonth: null,
         lessonFormats: ['online'],
         areas: [],
         acceptingStudents: true,

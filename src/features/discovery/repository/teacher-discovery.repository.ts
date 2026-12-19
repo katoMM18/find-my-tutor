@@ -26,7 +26,7 @@ export const teacherDiscoveryRepository = {
     if (filters.minExperience !== undefined) match.experienceYears = { $gte: filters.minExperience };
     if (filters.format) match.lessonFormats = filters.format;
     if (filters.area) match.areas = filters.area;
-    if (filters.maxPrice !== undefined) match.pricePerLesson = { $lte: filters.maxPrice };
+    if (filters.maxPrice !== undefined) match.pricePerMonth = { $lte: filters.maxPrice };
 
     const search = filters.search?.trim();
     const pattern = search ? escapeRegex(search) : '';
@@ -90,7 +90,7 @@ export const teacherDiscoveryRepository = {
 
     const rows = await TeacherProfileModel.aggregate<{ price: number }>([
       { $match: area ? { subjects: subject, areas: area } : { subjects: subject } }, listedProfileMatch,
-      ...enrichmentStages(new Date()), listedEnrichedMatch, { $project: { _id: 0, price: '$pricePerLesson' } },
+      ...enrichmentStages(new Date()), listedEnrichedMatch, { $project: { _id: 0, price: '$pricePerMonth' } },
     ]).exec();
     return rows.map((row) => row.price);
   },

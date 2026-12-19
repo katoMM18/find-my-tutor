@@ -29,7 +29,7 @@ export async function getMyProfileService(
             qualifications: '',
             certificates: [],
             licenses: [],
-            pricePerLesson: null,
+            pricePerMonth: null,
             lessonFormats: ['online'],
             areas: [],
             acceptingStudents: true,

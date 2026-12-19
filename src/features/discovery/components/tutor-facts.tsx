@@ -9,7 +9,7 @@ import { useT } from '@/shared/hooks/use-t';
 import { cn } from '@/shared/lib/utils';
 
 type TutorFactsProps = {
-  teacher: Pick<PublicTeacher, 'pricePerLesson' | 'lessonFormats' | 'areas' | 'responseMinutes' | 'acceptingStudents' | 'nextFree'>;
+  teacher: Pick<PublicTeacher, 'pricePerMonth' | 'lessonFormats' | 'areas' | 'responseMinutes' | 'acceptingStudents' | 'nextFree'>;
   className?: string;
 };
 
@@ -26,10 +26,10 @@ export const TutorFacts = ({ teacher, className }: TutorFactsProps) => {
 
   return (
     <ul className={cn('space-y-1 text-sm', className)}>
-      {teacher.pricePerLesson !== null && (
+      {teacher.pricePerMonth !== null && (
         <li className="flex items-center gap-2 font-semibold">
           <Wallet className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-          {fmt(t.lessons.pricePerLesson, { price: teacher.pricePerLesson })}
+          {fmt(t.lessons.pricePerMonth, { price: teacher.pricePerMonth })}
         </li>
       )}
       {nextFree && teacher.acceptingStudents && (
