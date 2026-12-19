@@ -26,7 +26,12 @@ export const teacherDiscoveryRepository = {
     if (filters.minExperience !== undefined) match.experienceYears = { $gte: filters.minExperience };
     if (filters.format) match.lessonFormats = filters.format;
     if (filters.area) match.areas = filters.area;
-    if (filters.maxPrice !== undefined) match.pricePerMonth = { $lte: filters.maxPrice };
+    if (filters.minPrice !== undefined || filters.maxPrice !== undefined) {
+      match.pricePerMonth = {
+        ...(filters.minPrice !== undefined && { $gte: filters.minPrice }),
+        ...(filters.maxPrice !== undefined && { $lte: filters.maxPrice }),
+      };
+    }
 
     const search = filters.search?.trim();
     const pattern = search ? escapeRegex(search) : '';

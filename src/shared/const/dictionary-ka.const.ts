@@ -633,6 +633,8 @@ export const KA_DICTIONARY: Dictionary = {
     anyArea: 'ნებისმიერი ადგილი',
     anyPrice: 'ნებისმიერი ფასი',
     upTo: '{price} ₾-მდე თვეში',
+    priceBetween: '{min}-{max} ₾ / თვე',
+    priceFrom: '{price} ₾-დან თვეში',
     format: 'ფორმატი',
     area: 'ადგილი',
     price: 'ფასი',

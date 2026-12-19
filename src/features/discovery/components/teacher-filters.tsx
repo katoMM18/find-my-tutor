@@ -9,7 +9,7 @@ import { Input } from '@/shared/components/ui/input';
 import { Label } from '@/shared/components/ui/label';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/shared/components/ui/select';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/shared/components/ui/sheet';
-import { LESSON_FORMATS, MAX_PRICE_FILTERS, OTHER_CITIES, TBILISI_DISTRICTS } from '@/shared/const/lesson.const';
+import { LESSON_FORMATS, OTHER_CITIES, PRICE_RANGES, TBILISI_DISTRICTS } from '@/shared/const/lesson.const';
 import { ANY_FILTER_VALUE, EXPERIENCE_VALUES, RATING_VALUES, SUBJECT_CATALOG } from '@/shared/const/subjects.const';
 import { WEEK_DISPLAY_ORDER } from '@/shared/const/week.const';
 import { useT } from '@/shared/hooks/use-t';
@@ -17,7 +17,7 @@ import { useT } from '@/shared/hooks/use-t';
 const fromAny = (value: string) => (value === ANY_FILTER_VALUE ? '' : value);
 
 // Filters that move into the bottom sheet on phones. Search and subject stay on the page.
-const SHEET_KEYS = ['day', 'maxPrice', 'format', 'area', 'minExperience', 'minRating'] as const;
+const SHEET_KEYS = ['day', 'price', 'format', 'area', 'minExperience', 'minRating'] as const;
 
 type SheetKey = (typeof SHEET_KEYS)[number];
 
@@ -29,7 +29,7 @@ type TeacherFiltersProps = {
 };
 
 export const TeacherFilters = ({ values, onChange, onClear, resultCount }: TeacherFiltersProps) => {
-  const { t, fmt, plural, subject: subjectName } = useT();
+  const { t, fmt, plural, subject: subjectName, priceRange } = useT();
   const [search, setSearch] = useState(values.search);
   const [sheetOpen, setSheetOpen] = useState(false);
   const timer = useRef<number | undefined>(undefined);
@@ -43,7 +43,7 @@ export const TeacherFilters = ({ values, onChange, onClear, resultCount }: Teach
 
   const fieldLabels: Record<SheetKey, string> = {
     day: t.discovery.day,
-    maxPrice: t.lessons.price,
+    price: t.lessons.price,
     format: t.lessons.format,
     area: t.lessons.area,
     minExperience: t.discovery.experience,
@@ -69,11 +69,11 @@ export const TeacherFilters = ({ values, onChange, onClear, resultCount }: Teach
             {WEEK_DISPLAY_ORDER.map((day) => <SelectItem key={day} value={String(day)}>{t.weekdaysLong[day]}</SelectItem>)}
           </>
         );
-      case 'maxPrice':
+      case 'price':
         return select(
           <>
             <SelectItem value={ANY_FILTER_VALUE}>{t.lessons.anyPrice}</SelectItem>
-            {MAX_PRICE_FILTERS.map((price) => <SelectItem key={price} value={price}>{fmt(t.lessons.upTo, { price })}</SelectItem>)}
+            {PRICE_RANGES.map((range) => <SelectItem key={range} value={range}>{priceRange(range)}</SelectItem>)}
           </>
         );
       case 'format':
@@ -165,7 +165,7 @@ export const TeacherFilters = ({ values, onChange, onClear, resultCount }: Teach
       </Button>
 
       <div className="hidden lg:col-span-3 lg:block">{field('day')}</div>
-      <div className="hidden lg:col-span-3 lg:block">{field('maxPrice')}</div>
+      <div className="hidden lg:col-span-3 lg:block">{field('price')}</div>
       <div className="hidden lg:col-span-3 lg:block">{field('format')}</div>
       <div className="hidden lg:col-span-3 lg:block">{field('area')}</div>
       <div className="hidden lg:col-span-3 lg:block">{field('minExperience')}</div>

@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { listTeachersService } from '@/features/discovery/service/teacher-discovery.service';
 import { TeacherDiscoveryFilters } from '@/features/discovery/types/teacher-discovery.types';
 import { TEACHER_SORTS, type TeacherSort } from '@/shared/const/subjects.const';
-import { isLessonArea, isLessonFormat } from '@/shared/utils/lesson';
+import { isLessonArea, isLessonFormat, parsePriceRange } from '@/shared/utils/lesson';
 
 const MAX_LIMIT = 24;
 
@@ -33,7 +33,7 @@ export async function GET(req: NextRequest) {
       day: toWeekday(params.get('day')),
       format: isLessonFormat(format) ? format : undefined,
       area: isLessonArea(area) ? area : undefined,
-      maxPrice: toPositiveNumber(params.get('maxPrice')),
+      ...parsePriceRange(params.get('price')),
       sort: TEACHER_SORTS.includes(sort as TeacherSort) ? (sort as TeacherSort) : 'recommended',
       page,
       limit,

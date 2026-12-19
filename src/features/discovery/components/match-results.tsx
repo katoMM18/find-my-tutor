@@ -38,7 +38,7 @@ export const MatchResults = ({ result, answers, onRestart }: MatchResultsProps) 
   })}`;
   const browseHref = `/teachers?${toQuery({
     subject: answers.subject,
-    maxPrice: answers.budget,
+    price: answers.budget !== null ? `0-${answers.budget}` : null,
     format: answers.format,
     area: answers.format !== 'online' ? answers.area : null,
   })}`;

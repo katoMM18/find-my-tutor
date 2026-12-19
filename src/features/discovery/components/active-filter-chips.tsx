@@ -13,7 +13,7 @@ type ActiveFilterChipsProps = {
 
 // Every active filter as a chip that removes itself in one tap.
 export const ActiveFilterChips = ({ values, onRemove }: ActiveFilterChipsProps) => {
-  const { t, fmt, subject } = useT();
+  const { t, fmt, subject, priceRange } = useT();
 
   const label = (key: TeacherFilterKey, value: string) => {
     switch (key) {
@@ -23,8 +23,8 @@ export const ActiveFilterChips = ({ values, onRemove }: ActiveFilterChipsProps) 
         return subject(value);
       case 'day':
         return value === 'today' ? t.common.today : t.weekdaysLong[Number(value)];
-      case 'maxPrice':
-        return fmt(t.lessons.upTo, { price: value });
+      case 'price':
+        return priceRange(value);
       case 'format':
         return t.lessons.formats[value] ?? value;
       case 'area':

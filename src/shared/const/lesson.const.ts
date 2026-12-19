@@ -28,4 +28,8 @@ export const PRICE_MIN_GEL = 20;
 export const PRICE_MAX_GEL = 5000;
 
 // Discovery price filter presets: "up to N ₾".
-export const MAX_PRICE_FILTERS = ['150', '250', '400', '600'] as const;
+// Monthly price bands in the tutor filter, as "min-max"; an empty max means "and above".
+export const PRICE_RANGES = ['0-50', '50-100', '100-150', '150-200', '200-250', '250-300', '300-'] as const;
+
+// Budget choices in the match wizard ("up to").
+export const MAX_PRICE_FILTERS = ['50', '100', '150', '200', '300'] as const;

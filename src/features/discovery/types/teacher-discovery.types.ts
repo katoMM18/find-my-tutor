@@ -12,6 +12,7 @@ export type TeacherDiscoveryFilters = {
   day?: number;
   format?: LessonFormat;
   area?: LessonArea;
+  minPrice?: number;
   maxPrice?: number;
   sort?: TeacherSort;
   page: number;

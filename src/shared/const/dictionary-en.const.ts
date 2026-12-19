@@ -626,6 +626,8 @@ export const EN_DICTIONARY = {
     anyArea: 'Anywhere',
     anyPrice: 'Any price',
     upTo: 'Up to {price} ₾ / month',
+    priceBetween: '{min}-{max} ₾ / month',
+    priceFrom: 'From {price} ₾ / month',
     format: 'Format',
     area: 'Area',
     price: 'Price',
